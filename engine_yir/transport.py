@@ -90,6 +90,16 @@ def error_message(payload: dict) -> str:
     return ""
 
 
+DOWNLOAD_FAILURE_TOKENS = ("failed to download", "failed to fetch", "could not be fetched",
+                           "could not be downloaded")
+
+
+def is_download_failure(exc: Exception) -> bool:
+    """Yir could not fetch an input URL: this one take is wrong, not the key."""
+    text = str(exc).lower()
+    return any(token in text for token in DOWNLOAD_FAILURE_TOKENS)
+
+
 def classify_error(exc: Exception) -> str:
     """``"fatal"``, ``"retryable"`` or ``"other"``.
 
@@ -100,6 +110,8 @@ def classify_error(exc: Exception) -> str:
     if status in FATAL_STATUSES:
         return "fatal"
     text = str(exc).lower()
+    if is_download_failure(exc):
+        return "other"
     if any(token in text for token in FATAL_TOKENS):
         return "fatal"
     if status in RETRYABLE_STATUSES:

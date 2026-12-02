@@ -8,6 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from engine_yir import Engine, InputFile  # noqa: E402
 from engine_yir.catalog import load_catalog  # noqa: E402
 from engine_yir.payloads import build_input  # noqa: E402
+from engine_yir import transport  # noqa: E402
 from engine_yir.transport import ProviderError  # noqa: E402
 
 MP4 = b"\x00\x00\x00\x18ftypmp42clip"
@@ -147,3 +148,28 @@ def test_a_failed_job_and_a_refused_request_name_yirs_reason(tmp_path, monkeypat
     out, _ = run("minimax/minimax-h3-max", {}, item(tmp_path), tmp_path, monkeypatch,
                  Fake(submit_errors=[refused]))
     assert out[0].status == "error" and "5:4" in out[0].error_msg
+
+
+@pytest.mark.parametrize("shape", ["submit", "job"])
+def test_a_reference_yir_cannot_download_fails_the_take_not_the_batch(tmp_path, monkeypatch, shape):
+    url = "https://cdn.invalid/ref.png"
+    if shape == "submit":
+        fake = Fake(submit_errors=[ProviderError(
+            400, f"failed to download the image from {url}, http status 403 Forbidden")])
+    else:
+        fake = Fake("failed")
+        fake.request_json_orig = fake.request_json
+
+        def request_json(method, path, payload=None, **kw):
+            out = fake.request_json_orig(method, path, payload, **kw)
+            if path.endswith("/status"):
+                out["error"] = {"message": f"Failed to download image url {url}: 403 Forbidden, "
+                                            "the resource is not allowed"}
+            return out
+        fake.request_json = request_json
+    out, _ = run("minimax/minimax-h3", {}, item(tmp_path), tmp_path, monkeypatch, fake)
+    assert out[0].status == "error"
+    assert "could not download" in out[0].error_msg and "reference" in out[0].error_msg
+    assert url in out[0].error_msg
+    assert transport.classify_error(ProviderError(200, out[0].error_msg)) == "other"
+    assert transport.classify_error(ProviderError(403, "failed to download")) == "fatal"

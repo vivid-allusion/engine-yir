@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import base64
 import os
+import re
 import threading
 import time
 from collections.abc import Callable
@@ -151,7 +152,12 @@ class Engine:
         except Exception as exc:  # noqa: BLE001 - classified, then reported per file
             self._emit(f"{prefix} Error: {exc}", level="error", current=current,
                        total=total, api_payload=api_payload)
-            output = fail(str(exc), exc, api_payload)
+            message = str(exc)
+            if transport.is_download_failure(exc):
+                url = re.search(r"https?://[^\s,]+", message)
+                where = f" ({url.group(0).rstrip(':.')})" if url else ""
+                message = f"Yir could not download a reference picture for this take{where}: {exc}"
+            output = fail(message, exc, api_payload)
             if transport.is_batch_fatal(exc):
                 self._emit(
                     f"{prefix} 🛑 Fatal provider error — aborting batch. "
