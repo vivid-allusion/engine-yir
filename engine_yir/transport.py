@@ -24,7 +24,7 @@ DEFAULT_BASE_URL = "https://gateway.yir.ai"
 DEFAULT_TIMEOUT = 600.0
 DOWNLOAD_TIMEOUT = 300.0
 RETRY_AFTER_CAP = 300.0
-USER_AGENT = "helmer-engine/0.1"
+USER_AGENT = "engine-yir/0.1"
 
 _MAX_ERROR_CHARS = 600
 
