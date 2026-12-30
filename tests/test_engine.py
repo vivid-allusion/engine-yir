@@ -117,7 +117,7 @@ def test_only_the_chosen_input_types_parameters_go_out(tmp_path):
     payload, _ = body("minimax/minimax-h3-image-highspeed",
                       {"resolution": "2K", "aspect_ratio": "1:1", "duration": 5},
                       item(tmp_path, reference_urls=["a.png"]))
-    assert payload["parameters"] == {"aspect_ratio": "1:1"}
+    assert payload["parameters"] == {"resolution": "2K", "aspect_ratio": "1:1"}
 
 
 def test_a_duration_outside_the_contract_refuses_the_item(tmp_path, monkeypatch):

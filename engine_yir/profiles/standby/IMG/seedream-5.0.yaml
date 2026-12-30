@@ -1,0 +1,9 @@
+platform: yir
+media_type: image
+endpoint: "bytedance/seedream-5.0"
+description: "Seedream 5.0 Lite (Yir)"
+parameters:
+  resolution: "2K"
+  aspect_ratio: "1:1"
+prompt_prefix: ""
+prompt_suffix: ""

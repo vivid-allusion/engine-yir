@@ -1,0 +1,10 @@
+platform: yir
+media_type: image
+endpoint: "openai/gpt-image-2.6-sunburst"
+description: "GPT Image 2.6 Sunburst (Yir)"
+parameters:
+  resolution: "1K"
+  aspect_ratio: "auto"
+  background: "auto"
+prompt_prefix: ""
+prompt_suffix: ""

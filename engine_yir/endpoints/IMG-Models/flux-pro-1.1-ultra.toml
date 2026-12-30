@@ -1,0 +1,37 @@
+id = "flux-pro-1.1-ultra"
+label = "FLUX1.1 [pro] Ultra (Yir)"
+category = "IMG"
+platform = "yir"
+endpoint = "bfl/flux-pro-1.1-ultra"
+mode = "async"
+description = "Black Forest Labs ultra high-resolution image model supporting up to 2K/4MP output"
+
+[general]
+kind = "image"
+prompt = "required"
+
+[params.resolution]
+label = "Resolution"
+type = "select"
+default = "2K"
+options = [
+  { value = "2K", label = "2K" },
+]
+
+[params.aspect_ratio]
+label = "Aspect ratio"
+type = "select"
+default = "1:1"
+options = [
+  { value = "1:1", label = "1:1" },
+  { value = "4:3", label = "4:3" },
+  { value = "3:4", label = "3:4" },
+  { value = "16:9", label = "16:9" },
+  { value = "9:16", label = "9:16" },
+]
+
+[inputs.text]
+roles = []
+[inputs.text.values]
+resolution = ["2K"]
+aspect_ratio = ["1:1", "4:3", "3:4", "16:9", "9:16"]

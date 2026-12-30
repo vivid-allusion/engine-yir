@@ -66,7 +66,8 @@ def build_input(
     warnings: list[str] = []
     parameters: dict[str, Any] = {}
     values = allowed.get("values") or {}
-    ranged = [k for k in ("duration", "seed") if allowed.get(k)]
+    # Beside its roles and value lists a type lists its ranges and its free-text settings.
+    ranged = [k for k in allowed if k not in ("roles", "values")]
     # Yir refuses these beside the task: the source clip decides them.
     task = params.get("task_type") if "task_type" in values else None
     left_out = {"edit": ("duration", "aspect_ratio"), "extend": ("aspect_ratio",)}.get(task, ())
@@ -75,8 +76,11 @@ def build_input(
             continue
         if key in left_out:
             continue
-        if key in ranged:
-            parameters[key] = _whole(key, value, allowed[key], spec.model, kind)
+        if key in ranged and allowed[key] == "text":
+            parameters[key] = str(value)
+        elif key in ranged:
+            parameters[key] = _in_range(key, value, allowed[key], spec.model, kind,
+                                        decimals=spec.param_type(key) == "number")
         elif key in values and (match := _allowed(value, values[key])) is not None:
             parameters[key] = match[0]
         elif key == "duration" and key in values:
@@ -145,17 +149,18 @@ def _allowed(value: Any, choices: list) -> tuple[Any] | None:
     return None
 
 
-def _whole(name: str, value: Any, bounds: list, model: str, kind: str) -> int:
+def _in_range(name: str, value: Any, bounds: list, model: str, kind: str,
+              *, decimals: bool) -> int | float:
     low, high = bounds
     try:
         number = float(value)
     except (TypeError, ValueError):
         number = None
-    if number is None or not number.is_integer() or not low <= number <= high:
-        unit = "whole seconds" if name == "duration" else "as a whole number"
+    if number is None or not (decimals or number.is_integer()) or not low <= number <= high:
+        unit = "whole seconds" if name == "duration" else "as a number" if decimals else "as a whole number"
         raise EngineError(f"{model} {kind} input takes a {name} of {low}-{high} {unit}, "
                           f"not {value!r}")
-    return int(number)
+    return int(number) if number.is_integer() else number
 
 
 def is_unset(value: Any) -> bool:

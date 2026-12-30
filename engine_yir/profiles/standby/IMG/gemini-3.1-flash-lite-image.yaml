@@ -1,0 +1,9 @@
+platform: yir
+media_type: image
+endpoint: "google/gemini-3.1-flash-lite-image"
+description: "Nano Banana 2 Lite (Yir)"
+parameters:
+  resolution: "1K"
+  aspect_ratio: "1:1"
+prompt_prefix: ""
+prompt_suffix: ""

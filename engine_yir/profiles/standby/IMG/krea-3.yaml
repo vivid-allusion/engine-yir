@@ -1,0 +1,9 @@
+platform: yir
+media_type: image
+endpoint: "krea/krea-3"
+description: "Krea 3 (Yir)"
+parameters:
+  resolution: "1K"
+  aspect_ratio: "1:1"
+prompt_prefix: ""
+prompt_suffix: ""

@@ -1,0 +1,45 @@
+id = "qwen-image-3.0-pro"
+label = "Qwen Image 3.0 Pro (Yir)"
+category = "IMG"
+platform = "yir"
+endpoint = "alibaba/qwen-image-3.0-pro"
+mode = "async"
+description = "Qwen Image 3.0 Pro generates 1K and 2K images from text or edits reference images"
+
+[general]
+kind = "image"
+prompt = "required"
+
+[params.resolution]
+label = "Resolution"
+type = "select"
+default = "1K"
+options = [
+  { value = "1K", label = "1K" },
+  { value = "2K", label = "2K" },
+]
+
+[params.aspect_ratio]
+label = "Aspect ratio"
+type = "select"
+default = "1:1"
+options = [
+  { value = "1:1", label = "1:1" },
+  { value = "4:3", label = "4:3" },
+  { value = "3:4", label = "3:4" },
+  { value = "16:9", label = "16:9" },
+  { value = "9:16", label = "9:16" },
+  { value = "auto", label = "auto" },
+]
+
+[inputs.text]
+roles = []
+[inputs.text.values]
+resolution = ["1K", "2K"]
+aspect_ratio = ["1:1", "4:3", "3:4", "16:9", "9:16", "auto"]
+
+[inputs.image]
+roles = ["reference_image"]
+[inputs.image.values]
+resolution = ["1K", "2K"]
+aspect_ratio = ["1:1", "4:3", "3:4", "16:9", "9:16", "auto"]

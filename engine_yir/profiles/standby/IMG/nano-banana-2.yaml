@@ -1,0 +1,11 @@
+platform: yir
+media_type: image
+endpoint: "google/nano-banana-2"
+description: "Nano Banana 2 (Yir)"
+parameters:
+  resolution: "1K"
+  aspect_ratio: "auto"
+  web_search: false
+  image_search: false
+prompt_prefix: ""
+prompt_suffix: ""

@@ -1,0 +1,9 @@
+platform: yir
+media_type: image
+endpoint: "openai/gpt-image-2.5-flare"
+description: "GPT Image 2.5 Flare (Yir)"
+parameters:
+  resolution: "1K"
+  aspect_ratio: "auto"
+prompt_prefix: ""
+prompt_suffix: ""

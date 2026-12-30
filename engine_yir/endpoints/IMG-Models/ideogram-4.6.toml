@@ -1,0 +1,75 @@
+id = "ideogram-4.6"
+label = "Ideogram 4.6 (Yir)"
+category = "IMG"
+platform = "yir"
+endpoint = "ideogram/ideogram-4.6"
+mode = "async"
+description = "Posters, logos and lettering, edits with up to 5 images, transparent backgrounds and up to 4K output"
+
+[general]
+kind = "image"
+prompt = "required"
+
+[params.resolution]
+label = "Resolution"
+type = "select"
+default = "2K"
+options = [
+  { value = "1K", label = "1K" },
+  { value = "2K", label = "2K" },
+  { value = "4K", label = "4K" },
+]
+
+[params.aspect_ratio]
+label = "Aspect ratio"
+type = "select"
+default = "1:1"
+options = [
+  { value = "1:1", label = "1:1" },
+  { value = "16:9", label = "16:9" },
+  { value = "9:16", label = "9:16" },
+  { value = "4:3", label = "4:3" },
+  { value = "3:4", label = "3:4" },
+  { value = "3:2", label = "3:2" },
+  { value = "2:3", label = "2:3" },
+  { value = "5:4", label = "5:4" },
+  { value = "4:5", label = "4:5" },
+  { value = "21:9", label = "21:9" },
+  { value = "auto", label = "auto" },
+]
+
+[params.quality]
+label = "Quality"
+type = "select"
+default = "medium"
+options = [
+  { value = "low", label = "low" },
+  { value = "medium", label = "medium" },
+  { value = "high", label = "high" },
+]
+
+[params.background]
+label = "Background"
+type = "select"
+default = "auto"
+options = [
+  { value = "auto", label = "auto" },
+  { value = "opaque", label = "opaque" },
+  { value = "transparent", label = "transparent" },
+]
+
+[inputs.text]
+roles = []
+[inputs.text.values]
+resolution = ["1K", "2K", "4K"]
+aspect_ratio = ["1:1", "16:9", "9:16", "4:3", "3:4", "3:2", "2:3", "5:4", "4:5", "21:9"]
+quality = ["low", "medium", "high"]
+background = ["auto", "opaque", "transparent"]
+
+[inputs.image]
+roles = ["reference_image"]
+[inputs.image.values]
+resolution = ["1K", "2K", "4K"]
+aspect_ratio = ["auto", "1:1", "16:9", "9:16", "4:3", "3:4", "3:2", "2:3", "5:4", "4:5", "21:9"]
+quality = ["low", "medium", "high"]
+background = ["auto", "opaque", "transparent"]

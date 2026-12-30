@@ -1,0 +1,51 @@
+id = "hy-image-3.5-preview"
+label = "HY Image 3.5 Preview (Yir)"
+category = "IMG"
+platform = "yir"
+endpoint = "tencent/hy-image-3.5-preview"
+mode = "async"
+description = "Tencent Hunyuan's preview image model for text-to-image and editing with up to five references, up to 4K"
+
+[general]
+kind = "image"
+prompt = "required"
+
+[params.resolution]
+label = "Resolution"
+type = "select"
+default = "1K"
+options = [
+  { value = "1K", label = "1K" },
+  { value = "2K", label = "2K" },
+  { value = "4K", label = "4K" },
+]
+
+[params.aspect_ratio]
+label = "Aspect ratio"
+type = "select"
+default = "1:1"
+options = [
+  { value = "1:1", label = "1:1" },
+  { value = "4:3", label = "4:3" },
+  { value = "3:4", label = "3:4" },
+  { value = "16:9", label = "16:9" },
+  { value = "9:16", label = "9:16" },
+  { value = "3:2", label = "3:2" },
+  { value = "2:3", label = "2:3" },
+  { value = "5:4", label = "5:4" },
+  { value = "4:5", label = "4:5" },
+  { value = "21:9", label = "21:9" },
+  { value = "auto", label = "auto" },
+]
+
+[inputs.text]
+roles = []
+[inputs.text.values]
+resolution = ["1K", "2K", "4K"]
+aspect_ratio = ["1:1", "4:3", "3:4", "16:9", "9:16", "3:2", "2:3", "5:4", "4:5", "21:9"]
+
+[inputs.image]
+roles = ["reference_image"]
+[inputs.image.values]
+resolution = ["1K", "2K", "4K"]
+aspect_ratio = ["auto", "1:1", "4:3", "3:4", "16:9", "9:16", "3:2", "2:3", "5:4", "4:5", "21:9"]

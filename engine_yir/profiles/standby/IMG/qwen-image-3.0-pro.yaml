@@ -1,0 +1,9 @@
+platform: yir
+media_type: image
+endpoint: "alibaba/qwen-image-3.0-pro"
+description: "Qwen Image 3.0 Pro (Yir)"
+parameters:
+  resolution: "1K"
+  aspect_ratio: "1:1"
+prompt_prefix: ""
+prompt_suffix: ""

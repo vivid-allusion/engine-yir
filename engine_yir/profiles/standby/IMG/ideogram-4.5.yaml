@@ -1,0 +1,10 @@
+platform: yir
+media_type: image
+endpoint: "ideogram/ideogram-4.5"
+description: "Ideogram 4.5 (Yir)"
+parameters:
+  resolution: "1K"
+  aspect_ratio: "1:1"
+  quality: "medium"
+prompt_prefix: ""
+prompt_suffix: ""

@@ -4,7 +4,7 @@ category = "IMG"
 platform = "yir"
 endpoint = "minimax/minimax-h3-image-highspeed"
 mode = "async"
-description = "The fast MiniMax H3 Image variant for editing one reference into a square 4K image."
+description = "The fast MiniMax H3 Image variant for text-to-image and editing from up to 16 references, at 1K to 4K."
 
 [general]
 kind = "image"
@@ -15,6 +15,8 @@ label = "Resolution"
 type = "select"
 default = "4K"
 options = [
+  { value = "1K", label = "1K" },
+  { value = "2K", label = "2K" },
   { value = "4K", label = "4K" },
 ]
 
@@ -24,12 +26,25 @@ type = "select"
 default = "1:1"
 options = [
   { value = "1:1", label = "1:1" },
+  { value = "2:3", label = "2:3" },
+  { value = "3:2", label = "3:2" },
+  { value = "3:4", label = "3:4" },
+  { value = "4:3", label = "4:3" },
+  { value = "4:5", label = "4:5" },
+  { value = "5:4", label = "5:4" },
+  { value = "9:16", label = "9:16" },
+  { value = "16:9", label = "16:9" },
+  { value = "21:9", label = "21:9" },
 ]
+
+[inputs.text]
+roles = []
+[inputs.text.values]
+resolution = ["1K", "2K", "4K"]
+aspect_ratio = ["1:1", "2:3", "3:2", "3:4", "4:3", "4:5", "5:4", "9:16", "16:9", "21:9"]
 
 [inputs.image]
 roles = ["reference_image"]
 [inputs.image.values]
-resolution = ["4K"]
-aspect_ratio = ["1:1"]
-size = ["4096x4096"]
-n = [1]
+resolution = ["1K", "2K", "4K"]
+aspect_ratio = ["1:1", "2:3", "3:2", "3:4", "4:3", "4:5", "5:4", "9:16", "16:9", "21:9"]

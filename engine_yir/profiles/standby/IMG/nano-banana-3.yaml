@@ -1,0 +1,12 @@
+platform: yir
+media_type: image
+endpoint: "google/nano-banana-3"
+description: "Nano Banana 3 (Yir)"
+parameters:
+  resolution: "1K"
+  aspect_ratio: "auto"
+  background: "auto"
+  thinking_level: "medium"
+  max_images: 4
+prompt_prefix: ""
+prompt_suffix: ""

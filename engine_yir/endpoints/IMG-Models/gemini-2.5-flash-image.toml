@@ -1,0 +1,49 @@
+id = "gemini-2.5-flash-image"
+label = "Nano Banana (Yir)"
+category = "IMG"
+platform = "yir"
+endpoint = "google/gemini-2.5-flash-image"
+mode = "async"
+description = "Google's original Nano Banana (Gemini 2.5 Flash Image), lightweight and fast. Google lists shutdown no earlier than 2027-03-15; Nano Banana 2 is recommended for new projects"
+
+[general]
+kind = "image"
+prompt = "required"
+
+[params.resolution]
+label = "Resolution"
+type = "select"
+default = "1K"
+options = [
+  { value = "1K", label = "1K" },
+]
+
+[params.aspect_ratio]
+label = "Aspect ratio"
+type = "select"
+default = "1:1"
+options = [
+  { value = "1:1", label = "1:1" },
+  { value = "2:3", label = "2:3" },
+  { value = "3:2", label = "3:2" },
+  { value = "3:4", label = "3:4" },
+  { value = "4:3", label = "4:3" },
+  { value = "4:5", label = "4:5" },
+  { value = "5:4", label = "5:4" },
+  { value = "9:16", label = "9:16" },
+  { value = "16:9", label = "16:9" },
+  { value = "21:9", label = "21:9" },
+  { value = "auto", label = "auto" },
+]
+
+[inputs.text]
+roles = []
+[inputs.text.values]
+resolution = ["1K"]
+aspect_ratio = ["1:1", "2:3", "3:2", "3:4", "4:3", "4:5", "5:4", "9:16", "16:9", "21:9"]
+
+[inputs.image]
+roles = ["reference_image"]
+[inputs.image.values]
+resolution = ["1K"]
+aspect_ratio = ["1:1", "2:3", "3:2", "3:4", "4:3", "4:5", "5:4", "9:16", "16:9", "21:9", "auto"]

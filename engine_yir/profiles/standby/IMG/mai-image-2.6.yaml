@@ -1,0 +1,9 @@
+platform: yir
+media_type: image
+endpoint: "microsoft/mai-image-2.6"
+description: "MAI Image 2.6 (Yir)"
+parameters:
+  resolution: "1K"
+  aspect_ratio: "1:1"
+prompt_prefix: ""
+prompt_suffix: ""

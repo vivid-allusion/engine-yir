@@ -1,0 +1,124 @@
+id = "midjourney-v8.2"
+label = "Midjourney V8.2 (Yir)"
+category = "IMG"
+platform = "yir"
+endpoint = "midjourney/midjourney-v8.2"
+mode = "async"
+description = "Midjourney's current default image model, returning four candidate images per request. Midjourney has no official API; Yir accesses it unofficially through a third-party channel"
+
+[general]
+kind = "image"
+prompt = "required"
+
+[params.resolution]
+label = "Resolution"
+type = "select"
+default = "1K"
+options = [
+  { value = "1K", label = "1K" },
+]
+
+[params.aspect_ratio]
+label = "Aspect ratio"
+type = "select"
+default = "1:1"
+options = [
+  { value = "1:1", label = "1:1" },
+  { value = "4:3", label = "4:3" },
+  { value = "3:4", label = "3:4" },
+  { value = "3:2", label = "3:2" },
+  { value = "2:3", label = "2:3" },
+  { value = "16:9", label = "16:9" },
+  { value = "9:16", label = "9:16" },
+]
+
+[params.seed]
+label = "Seed"
+type = "integer"
+min = 0
+max = 4294967295
+
+[params.stylize]
+label = "Stylize"
+type = "integer"
+min = 0
+max = 1000
+
+[params.chaos]
+label = "Chaos"
+type = "integer"
+min = 0
+max = 100
+
+[params.weird]
+label = "Weird"
+type = "integer"
+min = 0
+max = 3000
+
+[params.raw]
+label = "Raw"
+type = "select"
+options = [
+  { value = false, label = "False" },
+  { value = true, label = "True" },
+]
+
+[params.tile]
+label = "Tile"
+type = "select"
+options = [
+  { value = false, label = "False" },
+  { value = true, label = "True" },
+]
+
+[params.negative_prompt]
+label = "Negative prompt"
+type = "text"
+
+[params.style_reference]
+label = "Style reference"
+type = "text"
+
+[params.style_weight]
+label = "Style weight"
+type = "integer"
+min = 0
+max = 1000
+
+[params.image_weight]
+label = "Image weight"
+type = "number"
+min = 0
+max = 3
+
+[inputs.text]
+roles = []
+seed = [0, 4294967295]
+stylize = [0, 1000]
+chaos = [0, 100]
+weird = [0, 3000]
+style_weight = [0, 1000]
+negative_prompt = "text"
+style_reference = "text"
+[inputs.text.values]
+resolution = ["1K"]
+aspect_ratio = ["1:1", "4:3", "3:4", "3:2", "2:3", "16:9", "9:16"]
+raw = [false, true]
+tile = [false, true]
+
+[inputs.image]
+roles = ["reference_image"]
+seed = [0, 4294967295]
+stylize = [0, 1000]
+chaos = [0, 100]
+weird = [0, 3000]
+style_weight = [0, 1000]
+image_weight = [0, 3]
+negative_prompt = "text"
+style_reference = "text"
+[inputs.image.values]
+resolution = ["1K"]
+aspect_ratio = ["1:1", "4:3", "3:4", "3:2", "2:3", "16:9", "9:16"]
+raw = [false, true]
+tile = [false, true]

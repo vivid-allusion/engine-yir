@@ -1,0 +1,9 @@
+platform: yir
+media_type: image
+endpoint: "alibaba/z-image-turbo"
+description: "Z-Image Turbo (Yir)"
+parameters:
+  resolution: "1K"
+  aspect_ratio: "1:1"
+prompt_prefix: ""
+prompt_suffix: ""

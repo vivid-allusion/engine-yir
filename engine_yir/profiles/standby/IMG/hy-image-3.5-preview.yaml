@@ -1,0 +1,9 @@
+platform: yir
+media_type: image
+endpoint: "tencent/hy-image-3.5-preview"
+description: "HY Image 3.5 Preview (Yir)"
+parameters:
+  resolution: "1K"
+  aspect_ratio: "1:1"
+prompt_prefix: ""
+prompt_suffix: ""

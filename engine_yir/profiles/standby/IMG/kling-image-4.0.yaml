@@ -1,0 +1,9 @@
+platform: yir
+media_type: image
+endpoint: "klingai/kling-image-4.0"
+description: "Kling Image 4.0 (Yir)"
+parameters:
+  resolution: "2K"
+  aspect_ratio: "1:1"
+prompt_prefix: ""
+prompt_suffix: ""

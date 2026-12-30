@@ -1,0 +1,11 @@
+platform: yir
+media_type: image
+endpoint: "ideogram/ideogram-4.6"
+description: "Ideogram 4.6 (Yir)"
+parameters:
+  resolution: "2K"
+  aspect_ratio: "1:1"
+  quality: "medium"
+  background: "auto"
+prompt_prefix: ""
+prompt_suffix: ""

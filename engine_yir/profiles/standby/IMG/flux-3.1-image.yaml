@@ -1,0 +1,9 @@
+platform: yir
+media_type: image
+endpoint: "bfl/flux-3.1-image"
+description: "FLUX 3.1 Image (Yir)"
+parameters:
+  resolution: "1K"
+  aspect_ratio: "1:1"
+prompt_prefix: ""
+prompt_suffix: ""

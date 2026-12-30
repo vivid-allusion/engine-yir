@@ -1,0 +1,9 @@
+platform: yir
+media_type: image
+endpoint: "midjourney/midjourney-v8.2"
+description: "Midjourney V8.2 (Yir)"
+parameters:
+  resolution: "1K"
+  aspect_ratio: "1:1"
+prompt_prefix: ""
+prompt_suffix: ""

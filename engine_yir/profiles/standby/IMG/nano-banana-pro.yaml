@@ -1,0 +1,9 @@
+platform: yir
+media_type: image
+endpoint: "google/nano-banana-pro"
+description: "Nano Banana Pro (Yir)"
+parameters:
+  resolution: "1K"
+  aspect_ratio: "auto"
+prompt_prefix: ""
+prompt_suffix: ""

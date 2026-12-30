@@ -1,0 +1,9 @@
+platform: yir
+media_type: image
+endpoint: "recraft/recraft-v4.1-flash"
+description: "Recraft V4.1 Flash (Yir)"
+parameters:
+  resolution: "1K"
+  aspect_ratio: "1:1"
+prompt_prefix: ""
+prompt_suffix: ""

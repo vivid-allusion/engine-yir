@@ -1,0 +1,9 @@
+platform: yir
+media_type: image
+endpoint: "bfl/flux-2-max"
+description: "FLUX.2 Max (Yir)"
+parameters:
+  resolution: "1MP"
+  aspect_ratio: "1:1"
+prompt_prefix: ""
+prompt_suffix: ""

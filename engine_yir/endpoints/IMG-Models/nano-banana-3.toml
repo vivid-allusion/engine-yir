@@ -1,0 +1,111 @@
+id = "nano-banana-3"
+label = "Nano Banana 3 (Yir)"
+category = "IMG"
+platform = "yir"
+endpoint = "google/nano-banana-3"
+mode = "async"
+description = "Google's latest image model with 8K output, up to 14 references and layer decomposition"
+
+[general]
+kind = "image"
+prompt = "required"
+
+[params.resolution]
+label = "Resolution"
+type = "select"
+default = "1K"
+options = [
+  { value = "1K", label = "1K" },
+  { value = "2K", label = "2K" },
+  { value = "4K", label = "4K" },
+  { value = "8K", label = "8K" },
+]
+
+[params.aspect_ratio]
+label = "Aspect ratio"
+type = "select"
+default = "auto"
+options = [
+  { value = "auto", label = "auto" },
+  { value = "21:9", label = "21:9" },
+  { value = "16:9", label = "16:9" },
+  { value = "3:2", label = "3:2" },
+  { value = "4:3", label = "4:3" },
+  { value = "5:4", label = "5:4" },
+  { value = "1:1", label = "1:1" },
+  { value = "4:5", label = "4:5" },
+  { value = "3:4", label = "3:4" },
+  { value = "2:3", label = "2:3" },
+  { value = "9:16", label = "9:16" },
+  { value = "4:1", label = "4:1" },
+  { value = "1:4", label = "1:4" },
+  { value = "8:1", label = "8:1" },
+  { value = "1:8", label = "1:8" },
+]
+
+[params.output_format]
+label = "Output format"
+type = "select"
+options = [
+  { value = "png", label = "png" },
+  { value = "jpeg", label = "jpeg" },
+  { value = "webp", label = "webp" },
+  { value = "svg", label = "svg" },
+]
+
+[params.background]
+label = "Background"
+type = "select"
+default = "auto"
+options = [
+  { value = "auto", label = "auto" },
+  { value = "opaque", label = "opaque" },
+  { value = "transparent", label = "transparent" },
+]
+
+[params.thinking_level]
+label = "Thinking level"
+type = "select"
+default = "medium"
+options = [
+  { value = "minimal", label = "minimal" },
+  { value = "medium", label = "medium" },
+  { value = "high", label = "high" },
+]
+
+[params.max_images]
+label = "Maximum images"
+type = "integer"
+default = 4
+min = 3
+max = 6
+
+[inputs.text]
+roles = []
+[inputs.text.values]
+resolution = ["1K", "2K", "4K", "8K"]
+aspect_ratio = ["auto", "21:9", "16:9", "3:2", "4:3", "5:4", "1:1", "4:5", "3:4", "2:3", "9:16", "4:1", "1:4", "8:1", "1:8"]
+output_format = ["png", "jpeg", "webp", "svg"]
+background = ["auto", "opaque", "transparent"]
+thinking_level = ["minimal", "medium", "high"]
+
+[inputs.image]
+roles = ["reference_image"]
+[inputs.image.values]
+resolution = ["1K", "2K", "4K", "8K"]
+aspect_ratio = ["auto", "21:9", "16:9", "3:2", "4:3", "5:4", "1:1", "4:5", "3:4", "2:3", "9:16", "4:1", "1:4", "8:1", "1:8"]
+output_format = ["png", "jpeg", "webp", "svg"]
+background = ["auto", "opaque", "transparent"]
+thinking_level = ["minimal", "medium", "high"]
+
+[inputs.upscale]
+roles = ["reference_image"]
+[inputs.upscale.values]
+resolution = ["2K", "4K", "8K"]
+
+[inputs.layer_decomposition]
+roles = ["reference_image"]
+max_images = [3, 6]
+[inputs.layer_decomposition.values]
+resolution = ["1K", "2K", "4K", "8K"]
+thinking_level = ["minimal", "medium", "high"]

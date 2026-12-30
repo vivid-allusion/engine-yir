@@ -1,0 +1,10 @@
+platform: yir
+media_type: image
+endpoint: "spacexai/grok-imagine-image-2.0"
+description: "Grok Imagine Image 2.0 (Yir)"
+parameters:
+  resolution: "1K"
+  aspect_ratio: "1:1"
+  quality: "low"
+prompt_prefix: ""
+prompt_suffix: ""

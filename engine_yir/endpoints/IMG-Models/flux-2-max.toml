@@ -1,0 +1,46 @@
+id = "flux-2-max"
+label = "FLUX.2 Max (Yir)"
+category = "IMG"
+platform = "yir"
+endpoint = "bfl/flux-2-max"
+mode = "async"
+description = "BFL maximum fidelity image model for cinematic art and commercial design"
+
+[general]
+kind = "image"
+prompt = "required"
+
+[params.resolution]
+label = "Resolution"
+type = "select"
+default = "1MP"
+options = [
+  { value = "1MP", label = "1MP" },
+  { value = "2MP", label = "2MP" },
+  { value = "3MP", label = "3MP" },
+  { value = "4MP", label = "4MP" },
+]
+
+[params.aspect_ratio]
+label = "Aspect ratio"
+type = "select"
+default = "1:1"
+options = [
+  { value = "1:1", label = "1:1" },
+  { value = "4:3", label = "4:3" },
+  { value = "3:4", label = "3:4" },
+  { value = "16:9", label = "16:9" },
+  { value = "9:16", label = "9:16" },
+]
+
+[inputs.text]
+roles = []
+[inputs.text.values]
+resolution = ["1MP", "2MP", "3MP", "4MP"]
+aspect_ratio = ["1:1", "4:3", "3:4", "16:9", "9:16"]
+
+[inputs.image]
+roles = ["reference_image"]
+[inputs.image.values]
+resolution = ["1MP"]
+aspect_ratio = ["1:1", "4:3", "3:4", "16:9", "9:16"]

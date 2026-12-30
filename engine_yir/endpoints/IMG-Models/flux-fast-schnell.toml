@@ -1,0 +1,37 @@
+id = "flux-fast-schnell"
+label = "FLUX Fast Schnell (Yir)"
+category = "IMG"
+platform = "yir"
+endpoint = "prodia/flux-fast-schnell"
+mode = "async"
+description = "FLUX distilled fast-inference model generating beautiful images in 4 steps"
+
+[general]
+kind = "image"
+prompt = "required"
+
+[params.resolution]
+label = "Resolution"
+type = "select"
+default = "1K"
+options = [
+  { value = "1K", label = "1K" },
+]
+
+[params.aspect_ratio]
+label = "Aspect ratio"
+type = "select"
+default = "1:1"
+options = [
+  { value = "1:1", label = "1:1" },
+  { value = "4:3", label = "4:3" },
+  { value = "3:4", label = "3:4" },
+  { value = "16:9", label = "16:9" },
+  { value = "9:16", label = "9:16" },
+]
+
+[inputs.text]
+roles = []
+[inputs.text.values]
+resolution = ["1K"]
+aspect_ratio = ["1:1", "4:3", "3:4", "16:9", "9:16"]

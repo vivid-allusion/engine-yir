@@ -1,0 +1,9 @@
+platform: yir
+media_type: image
+endpoint: "openai/gpt-image-2"
+description: "GPT Image 2 (Yir)"
+parameters:
+  resolution: "1K"
+  aspect_ratio: "auto"
+prompt_prefix: ""
+prompt_suffix: ""

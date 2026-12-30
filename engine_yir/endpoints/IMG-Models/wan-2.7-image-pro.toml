@@ -1,0 +1,48 @@
+id = "wan-2.7-image-pro"
+label = "Wan 2.7 Image Pro (Yir)"
+category = "IMG"
+platform = "yir"
+endpoint = "alibaba/wan-2.7-image-pro"
+mode = "async"
+description = "Alibaba Wan 2.7 Pro flagship image generation model with 4K resolution"
+
+[general]
+kind = "image"
+prompt = "required"
+
+[params.resolution]
+label = "Resolution"
+type = "select"
+default = "2K"
+options = [
+  { value = "1K", label = "1K" },
+  { value = "2K", label = "2K" },
+  { value = "4K", label = "4K" },
+]
+
+[params.aspect_ratio]
+label = "Aspect ratio"
+type = "select"
+default = "1:1"
+options = [
+  { value = "1:1", label = "1:1" },
+  { value = "16:9", label = "16:9" },
+  { value = "9:16", label = "9:16" },
+  { value = "4:3", label = "4:3" },
+  { value = "3:4", label = "3:4" },
+  { value = "3:2", label = "3:2" },
+  { value = "2:3", label = "2:3" },
+  { value = "auto", label = "auto" },
+]
+
+[inputs.text]
+roles = []
+[inputs.text.values]
+resolution = ["1K", "2K", "4K"]
+aspect_ratio = ["1:1", "16:9", "9:16", "4:3", "3:4", "3:2", "2:3"]
+
+[inputs.image]
+roles = ["reference_image"]
+[inputs.image.values]
+resolution = ["1K", "2K"]
+aspect_ratio = ["auto", "1:1", "16:9", "9:16", "4:3", "3:4", "3:2", "2:3"]
