@@ -9,6 +9,7 @@ from engine_yir import Engine, InputFile  # noqa: E402
 from engine_yir.catalog import load_catalog  # noqa: E402
 from engine_yir.payloads import build_input  # noqa: E402
 from engine_yir import transport  # noqa: E402
+from engine_yir.outputs import sniff_extension  # noqa: E402
 from engine_yir.transport import ProviderError  # noqa: E402
 
 MP4 = b"\x00\x00\x00\x18ftypmp42clip"
@@ -173,3 +174,8 @@ def test_a_reference_yir_cannot_download_fails_the_take_not_the_batch(tmp_path, 
     assert url in out[0].error_msg
     assert transport.classify_error(ProviderError(200, out[0].error_msg)) == "other"
     assert transport.classify_error(ProviderError(403, "failed to download")) == "fatal"
+
+
+@pytest.mark.parametrize("head", [b"", b'<?xml version="1.0"?>\n'])
+def test_an_svg_picture_is_saved_as_svg(head):
+    assert sniff_extension(head + b'<svg xmlns="http://www.w3.org/2000/svg"/>', "image") == ".svg"
