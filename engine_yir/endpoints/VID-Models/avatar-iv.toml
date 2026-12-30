@@ -1,0 +1,45 @@
+id = "avatar-iv"
+label = "HeyGen Avatar IV (Yir)"
+category = "VID"
+platform = "yir"
+endpoint = "heygen/avatar-iv"
+mode = "async"
+description = "Turn one portrait and a script into a speaking 720p video. The script and voice determine the output length."
+
+[general]
+kind = "video"
+prompt = "required"
+slots = ["reference_images"]
+duration_param_name = "duration"
+
+[params.reference_images]
+label = "Reference images"
+type = "text"
+list = true
+
+[params.resolution]
+label = "Resolution"
+type = "select"
+default = "720p"
+options = [
+  { value = "720p", label = "720p" },
+]
+
+[params.aspect_ratio]
+label = "Aspect ratio"
+type = "select"
+default = "16:9"
+options = [
+  { value = "16:9", label = "16:9" },
+  { value = "9:16", label = "9:16" },
+  { value = "4:5", label = "4:5" },
+  { value = "5:4", label = "5:4" },
+  { value = "1:1", label = "1:1" },
+  { value = "auto", label = "auto" },
+]
+
+[inputs.reference]
+roles = ["reference_image"]
+[inputs.reference.values]
+resolution = ["720p"]
+aspect_ratio = ["16:9", "9:16", "4:5", "5:4", "1:1", "auto"]

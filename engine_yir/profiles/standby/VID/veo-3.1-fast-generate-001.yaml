@@ -1,0 +1,12 @@
+platform: yir
+media_type: video
+endpoint: "google/veo-3.1-fast-generate-001"
+description: "Veo 3.1 Fast (Yir)"
+parameters:
+  duration: 8
+  resolution: "720p"
+  aspect_ratio: "16:9"
+  generate_audio: true
+prompt_prefix: ""
+prompt_suffix: ""
+duration_param_name: duration

@@ -1,0 +1,69 @@
+id = "gemini-omni-1.1-flash"
+label = "Gemini Omni 1.1 Flash (Yir)"
+category = "VID"
+platform = "yir"
+endpoint = "google/gemini-omni-1.1-flash"
+mode = "async"
+description = "Google Gemini video generation with native audio by default and 4/6/8/10s durations"
+
+[general]
+kind = "video"
+prompt = "required"
+slots = ["reference_images"]
+duration_param_name = "duration"
+
+[params.reference_images]
+label = "Reference images"
+type = "text"
+list = true
+
+[params.duration]
+label = "Duration"
+type = "select"
+default = 4
+options = [
+  { value = 4, label = "4" },
+  { value = 6, label = "6" },
+  { value = 8, label = "8" },
+  { value = 10, label = "10" },
+]
+
+[params.resolution]
+label = "Resolution"
+type = "select"
+default = "720p"
+options = [
+  { value = "720p", label = "720p" },
+  { value = "1080p", label = "1080p" },
+  { value = "4K", label = "4K" },
+]
+
+[params.aspect_ratio]
+label = "Aspect ratio"
+type = "select"
+default = "16:9"
+options = [
+  { value = "16:9", label = "16:9" },
+  { value = "9:16", label = "9:16" },
+]
+
+[inputs.text]
+roles = []
+[inputs.text.values]
+duration = [4, 6, 8, 10]
+resolution = ["720p", "1080p", "4K"]
+aspect_ratio = ["16:9", "9:16"]
+
+[inputs.image]
+roles = ["first_frame", "last_frame"]
+[inputs.image.values]
+duration = [4, 6, 8, 10]
+resolution = ["720p", "1080p", "4K"]
+aspect_ratio = ["16:9", "9:16"]
+
+[inputs.reference]
+roles = ["reference_image"]
+[inputs.reference.values]
+duration = [4, 6, 8, 10]
+resolution = ["720p", "1080p", "4K"]
+aspect_ratio = ["16:9", "9:16"]

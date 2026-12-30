@@ -1,0 +1,9 @@
+platform: yir
+media_type: video
+endpoint: "pruna/p-video-replace"
+description: "P-Video-Replace (Yir)"
+parameters:
+  resolution: "720p"
+prompt_prefix: ""
+prompt_suffix: ""
+duration_param_name: duration

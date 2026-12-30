@@ -11,12 +11,14 @@ and the parameter values it takes; the catalogue carries that as
 * the input type follows what the item carries: declared slots make it
   ``reference``, primary pictures make it ``image`` with a start (and end)
   frame where the model takes ``first_frame``, otherwise reference pictures in
-  whichever type takes ``reference_image``; a prompt alone makes it ``text``;
+  whichever type takes ``reference_image``, beside any slots; a prompt alone
+  makes it ``text``;
 * only parameters the chosen type lists are sent, and only with a value it
   allows. Anything else is dropped with a visible warning — H3 Max's ``image``
   input takes ``aspect_ratio`` adaptive only, so a profile's 16:9 stays home;
-* a duration outside the type's range refuses the item rather than quietly
-  making a clip of another length.
+* a duration the type does not take refuses the item rather than quietly
+  making a clip of another length;
+* ``task_type`` edit sends no duration or aspect ratio, extend no aspect ratio.
 """
 
 from __future__ import annotations
@@ -64,15 +66,24 @@ def build_input(
     warnings: list[str] = []
     parameters: dict[str, Any] = {}
     values = allowed.get("values") or {}
+    ranged = [k for k in ("duration", "seed") if allowed.get(k)]
+    # Yir refuses these beside the task: the source clip decides them.
+    task = params.get("task_type") if "task_type" in values else None
+    left_out = {"edit": ("duration", "aspect_ratio"), "extend": ("aspect_ratio",)}.get(task, ())
     for key, value in params.items():
         if key in NON_PAYLOAD_KEYS or key in SLOT_ROLES or key == "prompt" or is_unset(value):
             continue
-        if key == "duration" and allowed.get("duration"):
-            parameters[key] = _duration(value, allowed["duration"], spec.model, kind)
+        if key in left_out:
+            continue
+        if key in ranged:
+            parameters[key] = _whole(key, value, allowed[key], spec.model, kind)
         elif key in values and (match := _allowed(value, values[key])) is not None:
             parameters[key] = match[0]
+        elif key == "duration" and key in values:
+            raise EngineError(f"{spec.model} {kind} input takes a duration of "
+                              f"{', '.join(map(str, values[key]))} seconds, not {value!r}")
         else:
-            takes = sorted(values) + (["duration"] if allowed.get("duration") else [])
+            takes = sorted(values) + ranged
             warnings.append(f"{spec.model} {kind} input does not take {key}={value!r} — not sent "
                             f"(it takes {', '.join(takes) or 'no parameters'})")
 
@@ -90,10 +101,11 @@ def _pick_input(spec: EndpointSpec, item: InputFile) -> tuple[str, list[dict]]:
         if slot not in SLOT_ROLES:
             raise EngineError(f"{spec.model} has no reference slot '{slot}'")
     if slots:
-        if urls:
+        if urls and _type_with_role(spec, "first_frame"):
             raise EngineError(f"{spec.model} cannot take a start picture together with "
                               f"reference slots ({item.path.name})")
-        refs = [{"role": SLOT_ROLES[s], "url": u} for s, us in slots.items() for u in us]
+        refs = [{"role": "reference_image", "url": u} for u in urls]
+        refs += [{"role": SLOT_ROLES[s], "url": u} for s, us in slots.items() for u in us]
         return _need(spec, "reference", refs), refs
     if urls:
         frames = _type_with_role(spec, "first_frame")
@@ -133,16 +145,17 @@ def _allowed(value: Any, choices: list) -> tuple[Any] | None:
     return None
 
 
-def _duration(value: Any, bounds: list, model: str, kind: str) -> int:
+def _whole(name: str, value: Any, bounds: list, model: str, kind: str) -> int:
     low, high = bounds
     try:
-        seconds = float(value)
+        number = float(value)
     except (TypeError, ValueError):
-        seconds = None
-    if seconds is None or not seconds.is_integer() or not low <= seconds <= high:
-        raise EngineError(f"{model} {kind} input takes a duration of {low}-{high} whole seconds, "
+        number = None
+    if number is None or not number.is_integer() or not low <= number <= high:
+        unit = "whole seconds" if name == "duration" else "as a whole number"
+        raise EngineError(f"{model} {kind} input takes a {name} of {low}-{high} {unit}, "
                           f"not {value!r}")
-    return int(seconds)
+    return int(number)
 
 
 def is_unset(value: Any) -> bool:

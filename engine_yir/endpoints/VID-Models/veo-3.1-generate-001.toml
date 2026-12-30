@@ -1,0 +1,71 @@
+id = "veo-3.1-generate-001"
+label = "Veo 3.1 (Yir)"
+category = "VID"
+platform = "yir"
+endpoint = "google/veo-3.1-generate-001"
+mode = "async"
+description = "Google state-of-the-art flagship video generation model supporting up to 4K resolution"
+
+[general]
+kind = "video"
+prompt = "required"
+duration_param_name = "duration"
+
+[params.duration]
+label = "Duration"
+type = "select"
+default = 8
+options = [
+  { value = 4, label = "4" },
+  { value = 6, label = "6" },
+  { value = 8, label = "8" },
+]
+
+[params.resolution]
+label = "Resolution"
+type = "select"
+default = "720p"
+options = [
+  { value = "720p", label = "720p" },
+  { value = "1080p", label = "1080p" },
+  { value = "4K", label = "4K" },
+]
+
+[params.aspect_ratio]
+label = "Aspect ratio"
+type = "select"
+default = "16:9"
+options = [
+  { value = "16:9", label = "16:9" },
+  { value = "9:16", label = "9:16" },
+]
+
+[params.fps]
+label = "Frame rate"
+type = "select"
+options = [
+  { value = 24, label = "24" },
+]
+
+[params.generate_audio]
+label = "Generate audio"
+type = "boolean"
+default = true
+
+[inputs.text]
+roles = []
+[inputs.text.values]
+duration = [4, 6, 8]
+resolution = ["720p", "1080p", "4K"]
+aspect_ratio = ["16:9", "9:16"]
+fps = [24]
+generate_audio = [false, true]
+
+[inputs.image]
+roles = ["first_frame", "last_frame"]
+[inputs.image.values]
+duration = [4, 6, 8]
+resolution = ["720p", "1080p", "4K"]
+aspect_ratio = ["16:9", "9:16"]
+fps = [24]
+generate_audio = [false, true]

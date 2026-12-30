@@ -1,0 +1,46 @@
+id = "hailuo-2.3-fast"
+label = "Hailuo 2.3 Fast (Yir)"
+category = "VID"
+platform = "yir"
+endpoint = "minimax/hailuo-2.3-fast"
+mode = "async"
+description = "MiniMax Hailuo fast-inference video generation model"
+
+[general]
+kind = "video"
+prompt = "required"
+duration_param_name = "duration"
+
+[params.duration]
+label = "Duration"
+type = "select"
+default = 6
+options = [
+  { value = 6, label = "6" },
+  { value = 10, label = "10" },
+]
+
+[params.resolution]
+label = "Resolution"
+type = "select"
+default = "768P"
+options = [
+  { value = "768P", label = "768P" },
+  { value = "1080p", label = "1080p" },
+]
+
+[params.aspect_ratio]
+label = "Aspect ratio"
+type = "select"
+default = "16:9"
+options = [
+  { value = "16:9", label = "16:9" },
+]
+
+[inputs.image]
+roles = ["first_frame"]
+[inputs.image.values]
+duration = [6, 10]
+resolution = ["768P", "1080p"]
+aspect_ratio = ["16:9"]
+generate_audio = [false]

@@ -1,0 +1,12 @@
+platform: yir
+media_type: video
+endpoint: "alibaba/wan-3.0-prime"
+description: "Wan 3.0 Prime (Yir)"
+parameters:
+  duration: 5
+  resolution: "1080p"
+  aspect_ratio: "adaptive"
+  generate_audio: true
+prompt_prefix: ""
+prompt_suffix: ""
+duration_param_name: duration

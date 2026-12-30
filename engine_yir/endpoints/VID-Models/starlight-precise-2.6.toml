@@ -1,0 +1,32 @@
+id = "starlight-precise-2.6"
+label = "Topaz Starlight Precise 2.6 (Yir)"
+category = "VID"
+platform = "yir"
+endpoint = "topaz/starlight-precise-2.6"
+mode = "async"
+description = "Topaz's highest-quality generative video upscaler for AI-generated and archival footage, enhancing a video to 1080p or 4K at 30 fps while keeping its aspect ratio, duration and audio"
+
+[general]
+kind = "video"
+prompt = "optional"
+slots = ["reference_videos"]
+duration_param_name = "duration"
+
+[params.reference_videos]
+label = "Reference videos"
+type = "text"
+list = true
+
+[params.resolution]
+label = "Resolution"
+type = "select"
+default = "1080p"
+options = [
+  { value = "1080p", label = "1080p" },
+  { value = "4K", label = "4K" },
+]
+
+[inputs.reference]
+roles = ["reference_video"]
+[inputs.reference.values]
+resolution = ["1080p", "4K"]

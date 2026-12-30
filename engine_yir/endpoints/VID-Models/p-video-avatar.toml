@@ -1,0 +1,31 @@
+id = "p-video-avatar"
+label = "P-Video-Avatar (Yir)"
+category = "VID"
+platform = "yir"
+endpoint = "pruna/p-video-avatar"
+mode = "async"
+description = "Turn one portrait and an English script into a speaking video in the 720p tier. The model determines the video dimensions and length."
+
+[general]
+kind = "video"
+prompt = "required"
+slots = ["reference_images"]
+duration_param_name = "duration"
+
+[params.reference_images]
+label = "Reference images"
+type = "text"
+list = true
+
+[params.resolution]
+label = "Resolution"
+type = "select"
+default = "720p"
+options = [
+  { value = "720p", label = "720p" },
+]
+
+[inputs.reference]
+roles = ["reference_image"]
+[inputs.reference.values]
+resolution = ["720p"]

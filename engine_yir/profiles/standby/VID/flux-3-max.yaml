@@ -1,0 +1,12 @@
+platform: yir
+media_type: video
+endpoint: "bfl/flux-3-max"
+description: "FLUX 3 Max (Yir)"
+parameters:
+  duration: 5
+  resolution: "720p"
+  aspect_ratio: "16:9"
+  generate_audio: true
+prompt_prefix: ""
+prompt_suffix: ""
+duration_param_name: duration

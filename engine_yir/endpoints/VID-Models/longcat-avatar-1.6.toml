@@ -1,0 +1,44 @@
+id = "longcat-avatar-1.6"
+label = "LongCat Avatar 1.6 (Yir)"
+category = "VID"
+platform = "yir"
+endpoint = "meituan/longcat-avatar-1.6"
+mode = "async"
+description = "Meituan LongCat avatar model that turns one portrait and a speech or singing track into a lip-synced video, for real, cartoon and 3D characters, up to 3 minutes"
+
+[general]
+kind = "video"
+prompt = "optional"
+slots = ["reference_images", "reference_audios"]
+duration_param_name = "duration"
+
+[params.reference_images]
+label = "Reference images"
+type = "text"
+list = true
+
+[params.reference_audios]
+label = "Reference audios"
+type = "text"
+list = true
+
+[params.resolution]
+label = "Resolution"
+type = "select"
+default = "720p"
+options = [
+  { value = "480p", label = "480p" },
+  { value = "720p", label = "720p" },
+]
+
+[params.seed]
+label = "Seed"
+type = "integer"
+min = 0
+max = 2147483647
+
+[inputs.reference]
+roles = ["reference_image", "reference_audio"]
+seed = [0, 2147483647]
+[inputs.reference.values]
+resolution = ["480p", "720p"]

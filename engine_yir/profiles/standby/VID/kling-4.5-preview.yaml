@@ -1,0 +1,11 @@
+platform: yir
+media_type: video
+endpoint: "klingai/kling-4.5-preview"
+description: "Kling 4.5 Preview (Yir)"
+parameters:
+  duration: 5
+  resolution: "1080p"
+  aspect_ratio: "16:9"
+prompt_prefix: ""
+prompt_suffix: ""
+duration_param_name: duration

@@ -1,0 +1,44 @@
+id = "p-video-replace"
+label = "P-Video-Replace (Yir)"
+category = "VID"
+platform = "yir"
+endpoint = "pruna/p-video-replace"
+mode = "async"
+description = "Pruna video model that places the people from 1-3 identity photos into a source video, keeping its motion and audio"
+
+[general]
+kind = "video"
+prompt = "optional"
+slots = ["reference_images", "reference_videos"]
+duration_param_name = "duration"
+
+[params.reference_images]
+label = "Reference images"
+type = "text"
+list = true
+
+[params.reference_videos]
+label = "Reference videos"
+type = "text"
+list = true
+
+[params.resolution]
+label = "Resolution"
+type = "select"
+default = "720p"
+options = [
+  { value = "720p", label = "720p" },
+  { value = "1080p", label = "1080p" },
+]
+
+[params.seed]
+label = "Seed"
+type = "integer"
+min = -9007199254740991
+max = 9007199254740991
+
+[inputs.reference]
+roles = ["reference_image", "reference_video"]
+seed = [-9007199254740991, 9007199254740991]
+[inputs.reference.values]
+resolution = ["720p", "1080p"]

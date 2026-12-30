@@ -1,0 +1,12 @@
+platform: yir
+media_type: video
+endpoint: "klingai/kling-3.0-omni"
+description: "Kling 3.0 Omni (Yir)"
+parameters:
+  duration: 5
+  resolution: "720p"
+  aspect_ratio: "16:9"
+  generate_audio: false
+prompt_prefix: ""
+prompt_suffix: ""
+duration_param_name: duration

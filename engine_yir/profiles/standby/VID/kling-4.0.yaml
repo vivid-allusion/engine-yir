@@ -1,0 +1,12 @@
+platform: yir
+media_type: video
+endpoint: "klingai/kling-4.0"
+description: "Kling 4.0 (Yir)"
+parameters:
+  duration: 5
+  resolution: "720p"
+  aspect_ratio: "16:9"
+  dynamic_range: "sdr"
+prompt_prefix: ""
+prompt_suffix: ""
+duration_param_name: duration

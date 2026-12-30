@@ -1,0 +1,36 @@
+id = "omnihuman-2.0"
+label = "OmniHuman 2.0 (Yir)"
+category = "VID"
+platform = "yir"
+endpoint = "bytedance/omnihuman-2.0"
+mode = "async"
+description = "ByteDance avatar model that turns one portrait and an audio track into a lip-synced, full-body performance video up to 5 minutes"
+
+[general]
+kind = "video"
+prompt = "optional"
+slots = ["reference_images", "reference_audios"]
+duration_param_name = "duration"
+
+[params.reference_images]
+label = "Reference images"
+type = "text"
+list = true
+
+[params.reference_audios]
+label = "Reference audios"
+type = "text"
+list = true
+
+[params.resolution]
+label = "Resolution"
+type = "select"
+default = "720p"
+options = [
+  { value = "720p", label = "720p" },
+]
+
+[inputs.reference]
+roles = ["reference_image", "reference_audio"]
+[inputs.reference.values]
+resolution = ["720p"]

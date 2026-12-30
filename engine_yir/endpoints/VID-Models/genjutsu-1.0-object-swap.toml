@@ -1,0 +1,38 @@
+id = "genjutsu-1.0-object-swap"
+label = "Genjutsu 1.0 Object Swap (Yir)"
+category = "VID"
+platform = "yir"
+endpoint = "higgsfield/genjutsu-1.0-object-swap"
+mode = "async"
+description = "Replace objects in a source video using reference images"
+
+[general]
+kind = "video"
+prompt = "optional"
+slots = ["reference_images", "reference_videos"]
+duration_param_name = "duration"
+
+[params.reference_images]
+label = "Reference images"
+type = "text"
+list = true
+
+[params.reference_videos]
+label = "Reference videos"
+type = "text"
+list = true
+
+[params.resolution]
+label = "Resolution"
+type = "select"
+default = "720p"
+options = [
+  { value = "480p", label = "480p" },
+  { value = "720p", label = "720p" },
+  { value = "1080p", label = "1080p" },
+]
+
+[inputs.reference]
+roles = ["reference_image", "reference_video"]
+[inputs.reference.values]
+resolution = ["480p", "720p", "1080p"]

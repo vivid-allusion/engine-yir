@@ -1,0 +1,33 @@
+id = "video-upscaler"
+label = "ByteDance Video Upscaler (Yir)"
+category = "VID"
+platform = "yir"
+endpoint = "bytedance/video-upscaler"
+mode = "async"
+description = "ByteDance video upscaler that enhances a source video to 1080p, 2K or 4K, keeping its aspect ratio, duration and audio"
+
+[general]
+kind = "video"
+prompt = "optional"
+slots = ["reference_videos"]
+duration_param_name = "duration"
+
+[params.reference_videos]
+label = "Reference videos"
+type = "text"
+list = true
+
+[params.resolution]
+label = "Resolution"
+type = "select"
+default = "1080p"
+options = [
+  { value = "1080p", label = "1080p" },
+  { value = "2K", label = "2K" },
+  { value = "4K", label = "4K" },
+]
+
+[inputs.reference]
+roles = ["reference_video"]
+[inputs.reference.values]
+resolution = ["1080p", "2K", "4K"]

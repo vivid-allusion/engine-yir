@@ -1,0 +1,9 @@
+platform: yir
+media_type: video
+endpoint: "pruna/p-video-avatar"
+description: "P-Video-Avatar (Yir)"
+parameters:
+  resolution: "720p"
+prompt_prefix: ""
+prompt_suffix: ""
+duration_param_name: duration

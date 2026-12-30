@@ -1,0 +1,74 @@
+id = "grok-imagine-video-1.5"
+label = "Grok Imagine Video 1.5 (Yir)"
+category = "VID"
+platform = "yir"
+endpoint = "spacexai/grok-imagine-video-1.5"
+mode = "async"
+description = "xAI Grok Imagine Video 1.5 (preview) with native 1080p and lip-synced audio, first/last frames and up to 7 reference images, up to 15 seconds"
+
+[general]
+kind = "video"
+prompt = "required"
+slots = ["reference_images"]
+duration_param_name = "duration"
+
+[params.reference_images]
+label = "Reference images"
+type = "text"
+list = true
+
+[params.duration]
+label = "Duration"
+type = "integer"
+default = 8
+min = 1
+max = 15
+
+[params.resolution]
+label = "Resolution"
+type = "select"
+default = "480p"
+options = [
+  { value = "480p", label = "480p" },
+  { value = "720p", label = "720p" },
+  { value = "1080p", label = "1080p" },
+]
+
+[params.aspect_ratio]
+label = "Aspect ratio"
+type = "select"
+default = "16:9"
+options = [
+  { value = "16:9", label = "16:9" },
+  { value = "9:16", label = "9:16" },
+  { value = "1:1", label = "1:1" },
+  { value = "4:3", label = "4:3" },
+  { value = "3:4", label = "3:4" },
+  { value = "3:2", label = "3:2" },
+  { value = "2:3", label = "2:3" },
+  { value = "auto", label = "auto" },
+]
+
+[inputs.text]
+roles = []
+duration = [1, 15]
+[inputs.text.values]
+resolution = ["480p", "720p", "1080p"]
+aspect_ratio = ["16:9", "9:16", "1:1", "4:3", "3:4", "3:2", "2:3"]
+generate_audio = [true]
+
+[inputs.image]
+roles = ["first_frame", "last_frame"]
+duration = [1, 15]
+[inputs.image.values]
+resolution = ["480p", "720p", "1080p"]
+aspect_ratio = ["auto"]
+generate_audio = [true]
+
+[inputs.reference]
+roles = ["reference_image"]
+duration = [1, 15]
+[inputs.reference.values]
+resolution = ["480p", "720p"]
+aspect_ratio = ["16:9", "9:16", "1:1", "4:3", "3:4", "3:2", "2:3"]
+generate_audio = [true]

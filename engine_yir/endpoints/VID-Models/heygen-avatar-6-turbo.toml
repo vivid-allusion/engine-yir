@@ -1,0 +1,36 @@
+id = "heygen-avatar-6-turbo"
+label = "HeyGen Avatar 6 Turbo (Yir)"
+category = "VID"
+platform = "yir"
+endpoint = "heygen/heygen-avatar-6-turbo"
+mode = "async"
+description = "Turn one portrait and a speech recording into a lip-synced 1080p video. An optional prompt directs the motion and expression."
+
+[general]
+kind = "video"
+prompt = "optional"
+slots = ["reference_images", "reference_audios"]
+duration_param_name = "duration"
+
+[params.reference_images]
+label = "Reference images"
+type = "text"
+list = true
+
+[params.reference_audios]
+label = "Reference audios"
+type = "text"
+list = true
+
+[params.resolution]
+label = "Resolution"
+type = "select"
+default = "1080p"
+options = [
+  { value = "1080p", label = "1080p" },
+]
+
+[inputs.reference]
+roles = ["reference_image", "reference_audio"]
+[inputs.reference.values]
+resolution = ["1080p"]

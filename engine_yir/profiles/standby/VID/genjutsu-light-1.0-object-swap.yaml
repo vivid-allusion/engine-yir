@@ -1,0 +1,9 @@
+platform: yir
+media_type: video
+endpoint: "higgsfield/genjutsu-light-1.0-object-swap"
+description: "Genjutsu Light 1.0 Object Swap (Yir)"
+parameters:
+  resolution: "720p"
+prompt_prefix: ""
+prompt_suffix: ""
+duration_param_name: duration

@@ -90,8 +90,8 @@ def test_start_and_end_frames_drop_an_aspect_the_image_input_does_not_take(tmp_p
 
 
 def test_a_picture_is_a_reference_image_where_the_model_takes_no_first_frame(tmp_path):
-    for model, kind in (("minimax/minimax-h3-lite", "reference"),
-                        ("minimax/minimax-h3-highspeed", "reference"),
+    for model, kind in (("heygen/avatar-iv", "reference"),
+                        ("meta/muse-video", "reference"),
                         ("minimax/minimax-h3-image-highspeed", "image")):
         payload, _ = body(model, {}, item(tmp_path, reference_urls=["a.png"]))
         assert payload["input"] == {"type": kind, "prompt": "a fox",
@@ -127,7 +127,7 @@ def test_a_duration_outside_the_contract_refuses_the_item(tmp_path, monkeypatch)
 
 
 def test_a_model_without_text_input_refuses_a_prompt_alone(tmp_path, monkeypatch):
-    out, fake = run("minimax/minimax-h3-lite", {}, item(tmp_path), tmp_path, monkeypatch)
+    out, fake = run("heygen/avatar-iv", {}, item(tmp_path), tmp_path, monkeypatch)
     assert out[0].status == "error" and fake.posts == []
 
 

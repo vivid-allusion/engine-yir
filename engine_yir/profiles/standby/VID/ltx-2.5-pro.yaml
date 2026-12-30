@@ -1,0 +1,12 @@
+platform: yir
+media_type: video
+endpoint: "lightricks/ltx-2.5-pro"
+description: "LTX 2.5 Pro (Yir)"
+parameters:
+  duration: 6
+  resolution: "1080p"
+  aspect_ratio: "16:9"
+  generate_audio: true
+prompt_prefix: ""
+prompt_suffix: ""
+duration_param_name: duration

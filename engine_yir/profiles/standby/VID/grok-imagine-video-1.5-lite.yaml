@@ -1,0 +1,11 @@
+platform: yir
+media_type: video
+endpoint: "spacexai/grok-imagine-video-1.5-lite"
+description: "Grok Imagine Video 1.5 Lite (Yir)"
+parameters:
+  duration: 8
+  resolution: "480p"
+  aspect_ratio: "16:9"
+prompt_prefix: ""
+prompt_suffix: ""
+duration_param_name: duration

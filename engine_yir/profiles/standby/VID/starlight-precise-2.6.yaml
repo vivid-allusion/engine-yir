@@ -1,0 +1,9 @@
+platform: yir
+media_type: video
+endpoint: "topaz/starlight-precise-2.6"
+description: "Topaz Starlight Precise 2.6 (Yir)"
+parameters:
+  resolution: "1080p"
+prompt_prefix: ""
+prompt_suffix: ""
+duration_param_name: duration

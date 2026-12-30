@@ -1,0 +1,88 @@
+id = "kling-4.0"
+label = "Kling 4.0 (Yir)"
+category = "VID"
+platform = "yir"
+endpoint = "klingai/kling-4.0"
+mode = "async"
+description = "Kuaishou Kling 4.0 video model with native audio: text, up to 10 reference images or up to 10 keyframes, up to 30 seconds"
+
+[general]
+kind = "video"
+prompt = "required"
+slots = ["reference_images", "reference_videos"]
+duration_param_name = "duration"
+
+[params.reference_images]
+label = "Reference images"
+type = "text"
+list = true
+
+[params.reference_videos]
+label = "Reference videos"
+type = "text"
+list = true
+
+[params.duration]
+label = "Duration"
+type = "integer"
+default = 5
+min = 3
+max = 30
+
+[params.resolution]
+label = "Resolution"
+type = "select"
+default = "720p"
+options = [
+  { value = "720p", label = "720p" },
+  { value = "1080p", label = "1080p" },
+  { value = "4K", label = "4K" },
+]
+
+[params.aspect_ratio]
+label = "Aspect ratio"
+type = "select"
+default = "16:9"
+options = [
+  { value = "16:9", label = "16:9" },
+  { value = "9:16", label = "9:16" },
+  { value = "1:1", label = "1:1" },
+  { value = "21:9", label = "21:9" },
+  { value = "auto", label = "auto" },
+]
+
+[params.dynamic_range]
+label = "Dynamic range"
+type = "select"
+default = "sdr"
+options = [
+  { value = "sdr", label = "sdr" },
+  { value = "hdr", label = "hdr" },
+]
+
+[inputs.text]
+roles = []
+duration = [3, 30]
+[inputs.text.values]
+resolution = ["720p", "1080p", "4K"]
+aspect_ratio = ["16:9", "9:16", "1:1", "21:9"]
+generate_audio = [true]
+dynamic_range = ["sdr", "hdr"]
+
+[inputs.image]
+roles = ["first_frame", "keyframe", "last_frame"]
+duration = [3, 30]
+[inputs.image.values]
+resolution = ["720p", "1080p", "4K"]
+aspect_ratio = ["auto"]
+generate_audio = [true]
+dynamic_range = ["sdr", "hdr"]
+
+[inputs.reference]
+roles = ["reference_image", "reference_video", "reference_audio"]
+duration = [3, 30]
+[inputs.reference.values]
+resolution = ["720p", "1080p", "4K"]
+aspect_ratio = ["auto", "16:9", "9:16", "1:1", "21:9"]
+generate_audio = [true]
+dynamic_range = ["sdr", "hdr"]

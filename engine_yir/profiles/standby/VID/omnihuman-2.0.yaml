@@ -1,0 +1,9 @@
+platform: yir
+media_type: video
+endpoint: "bytedance/omnihuman-2.0"
+description: "OmniHuman 2.0 (Yir)"
+parameters:
+  resolution: "720p"
+prompt_prefix: ""
+prompt_suffix: ""
+duration_param_name: duration

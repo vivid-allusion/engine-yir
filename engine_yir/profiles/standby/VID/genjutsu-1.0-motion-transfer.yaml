@@ -1,0 +1,9 @@
+platform: yir
+media_type: video
+endpoint: "higgsfield/genjutsu-1.0-motion-transfer"
+description: "Genjutsu 1.0 Motion Transfer (Yir)"
+parameters:
+  resolution: "720p"
+prompt_prefix: ""
+prompt_suffix: ""
+duration_param_name: duration

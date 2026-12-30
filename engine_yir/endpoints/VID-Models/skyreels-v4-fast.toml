@@ -1,0 +1,72 @@
+id = "skyreels-v4-fast"
+label = "SkyReels V4 Fast (Yir)"
+category = "VID"
+platform = "yir"
+endpoint = "skywork-ai/skyreels-v4-fast"
+mode = "async"
+description = "Skywork AI's fast video model for silent text-to-video from 480p to 1080p, with 720p generation from key frames or grouped image references."
+
+[general]
+kind = "video"
+prompt = "required"
+slots = ["reference_images"]
+duration_param_name = "duration"
+
+[params.reference_images]
+label = "Reference images"
+type = "text"
+list = true
+
+[params.duration]
+label = "Duration"
+type = "integer"
+default = 5
+min = 3
+max = 15
+
+[params.resolution]
+label = "Resolution"
+type = "select"
+default = "1080p"
+options = [
+  { value = "480p", label = "480p" },
+  { value = "720p", label = "720p" },
+  { value = "1080p", label = "1080p" },
+]
+
+[params.aspect_ratio]
+label = "Aspect ratio"
+type = "select"
+default = "16:9"
+options = [
+  { value = "16:9", label = "16:9" },
+  { value = "4:3", label = "4:3" },
+  { value = "1:1", label = "1:1" },
+  { value = "3:4", label = "3:4" },
+  { value = "9:16", label = "9:16" },
+  { value = "auto", label = "auto" },
+]
+
+[inputs.text]
+roles = []
+duration = [3, 15]
+[inputs.text.values]
+resolution = ["480p", "720p", "1080p"]
+aspect_ratio = ["16:9", "4:3", "1:1", "3:4", "9:16"]
+generate_audio = [false]
+
+[inputs.image]
+roles = ["first_frame", "last_frame"]
+duration = [3, 15]
+[inputs.image.values]
+resolution = ["720p"]
+aspect_ratio = ["auto"]
+generate_audio = [false]
+
+[inputs.reference]
+roles = ["reference_image"]
+duration = [3, 15]
+[inputs.reference.values]
+resolution = ["720p"]
+aspect_ratio = ["16:9", "4:3", "1:1", "3:4", "9:16"]
+generate_audio = [false]

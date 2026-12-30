@@ -1,0 +1,13 @@
+platform: yir
+media_type: video
+endpoint: "sand-ai/magi-2.5"
+description: "MAGI-2.5 (Yir)"
+parameters:
+  duration: 5
+  resolution: "1080p"
+  aspect_ratio: "16:9"
+  generate_audio: true
+  task_type: "auto"
+prompt_prefix: ""
+prompt_suffix: ""
+duration_param_name: duration

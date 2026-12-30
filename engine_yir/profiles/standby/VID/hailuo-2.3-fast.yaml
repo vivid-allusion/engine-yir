@@ -1,0 +1,11 @@
+platform: yir
+media_type: video
+endpoint: "minimax/hailuo-2.3-fast"
+description: "Hailuo 2.3 Fast (Yir)"
+parameters:
+  duration: 6
+  resolution: "768P"
+  aspect_ratio: "16:9"
+prompt_prefix: ""
+prompt_suffix: ""
+duration_param_name: duration

@@ -1,0 +1,14 @@
+platform: yir
+media_type: video
+endpoint: "alibaba/happywan-prime"
+description: "HappyWan Prime (Yir)"
+parameters:
+  duration: 5
+  resolution: "1080p"
+  aspect_ratio: "adaptive"
+  generate_audio: true
+  dynamic_range: "sdr"
+  task_type: "auto"
+prompt_prefix: ""
+prompt_suffix: ""
+duration_param_name: duration

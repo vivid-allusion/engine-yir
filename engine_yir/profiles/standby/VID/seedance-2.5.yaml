@@ -1,0 +1,13 @@
+platform: yir
+media_type: video
+endpoint: "bytedance/seedance-2.5"
+description: "Seedance 2.5 (Yir)"
+parameters:
+  duration: 4
+  resolution: "720p"
+  aspect_ratio: "16:9"
+  generate_audio: false
+  task_type: "auto"
+prompt_prefix: ""
+prompt_suffix: ""
+duration_param_name: duration

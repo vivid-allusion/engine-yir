@@ -1,0 +1,12 @@
+platform: yir
+media_type: video
+endpoint: "klingai/kling-2.6"
+description: "Kling 2.6 (Yir)"
+parameters:
+  duration: 5
+  resolution: "720p"
+  aspect_ratio: "16:9"
+  generate_audio: false
+prompt_prefix: ""
+prompt_suffix: ""
+duration_param_name: duration

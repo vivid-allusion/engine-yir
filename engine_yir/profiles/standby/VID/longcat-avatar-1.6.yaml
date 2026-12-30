@@ -1,0 +1,9 @@
+platform: yir
+media_type: video
+endpoint: "meituan/longcat-avatar-1.6"
+description: "LongCat Avatar 1.6 (Yir)"
+parameters:
+  resolution: "720p"
+prompt_prefix: ""
+prompt_suffix: ""
+duration_param_name: duration

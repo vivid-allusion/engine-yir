@@ -1,0 +1,9 @@
+platform: yir
+media_type: video
+endpoint: "heygen/heygen-avatar-6-turbo"
+description: "HeyGen Avatar 6 Turbo (Yir)"
+parameters:
+  resolution: "1080p"
+prompt_prefix: ""
+prompt_suffix: ""
+duration_param_name: duration

@@ -1,0 +1,11 @@
+platform: yir
+media_type: video
+endpoint: "klingai/kling-4.0-flash"
+description: "Kling 4.0 Flash (Yir)"
+parameters:
+  duration: 5
+  resolution: "720p"
+  aspect_ratio: "16:9"
+prompt_prefix: ""
+prompt_suffix: ""
+duration_param_name: duration

@@ -1,0 +1,9 @@
+platform: yir
+media_type: video
+endpoint: "bytedance/video-upscaler"
+description: "ByteDance Video Upscaler (Yir)"
+parameters:
+  resolution: "1080p"
+prompt_prefix: ""
+prompt_suffix: ""
+duration_param_name: duration

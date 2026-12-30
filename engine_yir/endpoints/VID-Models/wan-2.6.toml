@@ -1,0 +1,86 @@
+id = "wan-2.6"
+label = "Wan 2.6 (Yir)"
+category = "VID"
+platform = "yir"
+endpoint = "alibaba/wan-2.6"
+mode = "async"
+description = "Alibaba Wan 2.6 classic video model supporting text and image conditions"
+
+[general]
+kind = "video"
+prompt = "required"
+slots = ["reference_images", "reference_videos"]
+duration_param_name = "duration"
+
+[params.reference_images]
+label = "Reference images"
+type = "text"
+list = true
+
+[params.reference_videos]
+label = "Reference videos"
+type = "text"
+list = true
+
+[params.duration]
+label = "Duration"
+type = "select"
+default = 5
+options = [
+  { value = 5, label = "5" },
+  { value = 6, label = "6" },
+  { value = 7, label = "7" },
+  { value = 8, label = "8" },
+  { value = 9, label = "9" },
+  { value = 10, label = "10" },
+  { value = 11, label = "11" },
+  { value = 12, label = "12" },
+  { value = 13, label = "13" },
+  { value = 14, label = "14" },
+  { value = 15, label = "15" },
+]
+
+[params.resolution]
+label = "Resolution"
+type = "select"
+default = "720p"
+options = [
+  { value = "720p", label = "720p" },
+  { value = "1080p", label = "1080p" },
+]
+
+[params.aspect_ratio]
+label = "Aspect ratio"
+type = "select"
+default = "16:9"
+options = [
+  { value = "16:9", label = "16:9" },
+  { value = "9:16", label = "9:16" },
+  { value = "1:1", label = "1:1" },
+  { value = "4:3", label = "4:3" },
+  { value = "3:4", label = "3:4" },
+]
+
+[inputs.text]
+roles = []
+duration = [5, 15]
+[inputs.text.values]
+resolution = ["720p", "1080p"]
+aspect_ratio = ["16:9", "9:16", "1:1"]
+generate_audio = [true]
+
+[inputs.image]
+roles = ["first_frame"]
+duration = [5, 15]
+[inputs.image.values]
+resolution = ["720p", "1080p"]
+aspect_ratio = ["16:9", "9:16", "1:1"]
+generate_audio = [true]
+
+[inputs.reference]
+roles = ["reference_image", "reference_video"]
+[inputs.reference.values]
+duration = [5, 10]
+resolution = ["720p", "1080p"]
+aspect_ratio = ["16:9", "4:3", "1:1", "3:4", "9:16"]
+generate_audio = [true]

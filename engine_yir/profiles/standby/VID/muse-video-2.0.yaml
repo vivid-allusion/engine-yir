@@ -1,0 +1,12 @@
+platform: yir
+media_type: video
+endpoint: "meta/muse-video-2.0"
+description: "Muse Video 2 (Yir)"
+parameters:
+  duration: 10
+  resolution: "720p"
+  aspect_ratio: "16:9"
+  task_type: "auto"
+prompt_prefix: ""
+prompt_suffix: ""
+duration_param_name: duration

@@ -1,0 +1,13 @@
+platform: yir
+media_type: video
+endpoint: "bytedance/seedance-2.0"
+description: "Seedance 2.0 (Yir)"
+parameters:
+  duration: 4
+  resolution: "480p"
+  aspect_ratio: "16:9"
+  return_last_frame: false
+  generate_audio: false
+prompt_prefix: ""
+prompt_suffix: ""
+duration_param_name: duration

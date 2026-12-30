@@ -8,7 +8,7 @@ from engine_conformance import Behaviours, Call, Connector, Provider
 class YirConnector(Connector):
     package = "engine_yir"
 
-    #: Yir needs a prompt on every model, so there is no prompt_optional or prompt_none entry.
+    #: No prompt_none entry: no Yir model refuses a prompt.
     entries = {
         "text_to_image": "IMG-Models/minimax-h3-image.toml",
         "image_to_video": "VID-Models/h3-max-turbo.toml",

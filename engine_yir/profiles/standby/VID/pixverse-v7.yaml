@@ -1,0 +1,12 @@
+platform: yir
+media_type: video
+endpoint: "pixverse/pixverse-v7"
+description: "PixVerse V7 (Yir)"
+parameters:
+  duration: 5
+  resolution: "720p"
+  aspect_ratio: "16:9"
+  generate_audio: false
+prompt_prefix: ""
+prompt_suffix: ""
+duration_param_name: duration

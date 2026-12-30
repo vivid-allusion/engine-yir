@@ -1,0 +1,33 @@
+id = "proteus"
+label = "Topaz Proteus (Yir)"
+category = "VID"
+platform = "yir"
+endpoint = "topaz/proteus"
+mode = "async"
+description = "Topaz precision video upscaler that stays faithful to the source, enhancing a video to 720p, 1080p or 4K at 30 fps while keeping its aspect ratio, duration and audio"
+
+[general]
+kind = "video"
+prompt = "optional"
+slots = ["reference_videos"]
+duration_param_name = "duration"
+
+[params.reference_videos]
+label = "Reference videos"
+type = "text"
+list = true
+
+[params.resolution]
+label = "Resolution"
+type = "select"
+default = "1080p"
+options = [
+  { value = "720p", label = "720p" },
+  { value = "1080p", label = "1080p" },
+  { value = "4K", label = "4K" },
+]
+
+[inputs.reference]
+roles = ["reference_video"]
+[inputs.reference.values]
+resolution = ["720p", "1080p", "4K"]
